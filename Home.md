@@ -1,6 +1,6 @@
-# sling
+# SLING
 
-sling identifies operons by searching for a single gene essential to the operon function, along with its neighbours in a rule-defined proximity. Examining this subset of genes enables us to understand the basic diversity of the operons in a large dataset.
+SLING identifies operons by searching for a single gene essential to the operon function, along with its neighbours in a rule-defined proximity. Examining this subset of genes enables us to understand the basic diversity of the operons in a large dataset.
 
 The input are the assembled genomes in FASTA format, and optionally, a GFF file containing the genome annotation to increase sensitivity, a set of HMM profiles for the conserved gene being searched for and a list of structural parameters.
 
