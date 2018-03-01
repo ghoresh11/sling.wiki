@@ -10,9 +10,11 @@ The input are the assembled genomes in FASTA format, and optionally, a GFF file 
 * [HMMER](http://hmmer.org/download.html) version >= 3.1b2
 * [BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) version >= 2.6.0
 
-Installation using pip:
+### Installation using pip:
 
 ```pip install git+https://github.com/ghoresh11/sling.git```
+
+### Installation by cloning git repository:
 
 Download the latest release from the github:
 
