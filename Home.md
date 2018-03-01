@@ -1,6 +1,6 @@
-# POSH
+# sling
 
-POSH identifies operons by searching for a single gene essential to the operon function, along with its neighbours in a rule-defined proximity. Examining this subset of genes enables us to understand the basic diversity of the operons in a large dataset.
+sling identifies operons by searching for a single gene essential to the operon function, along with its neighbours in a rule-defined proximity. Examining this subset of genes enables us to understand the basic diversity of the operons in a large dataset.
 
 The input are the assembled genomes in FASTA format, and optionally, a GFF file containing the genome annotation to increase sensitivity, a set of HMM profiles for the conserved gene being searched for and a list of structural parameters.
 
@@ -26,17 +26,17 @@ run installation:
 
 ### Quick start
 
-Please refer to the [tutorial](use_cases) for a quick start and example on using POSH.
+Please refer to the [tutorial](use_cases) for a quick start and example on using sling.
 
-### Running POSH
+### Running sling
 
 #### [run](run): 
 
-Please refer to the [run](run) manual page for full details on running POSH in a single command.
+Please refer to the [run](run) manual page for full details on running sling in a single command.
 
 #### Step by step: 
 
-For more details on running POSH step by step manually, refer to the following:
+For more details on running sling step by step manually, refer to the following:
 1. [[prepare|prepare]]: process FASTA files (and optional GFF files) for search.
 2. [[scan|scan]]: Scan ORFs for HMM profiles using HMMER.
 3. [[filter|filter]]: filter the scan results and annotate each strain.

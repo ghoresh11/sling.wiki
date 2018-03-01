@@ -56,7 +56,7 @@ The following options can be used to override the parameters in the [requirement
 
 #### Changing Blast+ command
 
-By default, POSH will call Blast+ using the commands `makeblastdb` and `blastp`. If you use a different alias to these commands, change the CONFIG file in `sling/sling/CONFIG`
+By default, sling will call Blast+ using the commands `makeblastdb` and `blastp`. If you use a different alias to these commands, change the CONFIG file in `sling/sling/CONFIG`
 
 ```
 blastp     local_blastp_alias

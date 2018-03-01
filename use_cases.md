@@ -24,7 +24,7 @@ sling run ID1 genomes/ toxins toxins --cpu 20
 
 `ID1` is the ID for this run. 
 
-`genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, POSH will run the analysis only on the six-frame translated genomes.
+`genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, sling will run the analysis only on the six-frame translated genomes.
 
 `toxins` is the name of a built-in HMM collection and the name of a built-in requirement file. 
 
@@ -62,7 +62,7 @@ sling run ID2 genomes/ hmm_file req_file.txt --cpu 20
 
 `ID2` is the ID for this run. 
 
-`genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, POSH will run the analysis only on the six-frame translated genomes.
+`genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, sling will run the analysis only on the six-frame translated genomes.
 
 `hmm_file` is the path to a file containing the HMM profiles. In this example, the HMM profile of the _ACR_tran_ Pfam domain is provided in the file `hmm_file` in the `example` directory. The HMM file should be in standard HMMER3 format, as described in the [HMMER User Guide](http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
 
@@ -118,7 +118,7 @@ sling prepare ID_prep genomes/ --cpu 20
 
 `ID_prep` is the ID for this preparation step. 
 
-`genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, POSH will run the analysis only on the six-frame translated genomes.
+`genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, sling will run the analysis only on the six-frame translated genomes.
 
 `--cpu` is an optional flag to allocate the number of CPUs for this run. We recommend supplying a sufficient number of CPUs to improve performance.
 
@@ -185,7 +185,7 @@ or
 
 The [output directory](scan#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag.
 
-**Important:** POSH will search for the outputs of the preparation step (`ID_prep_PREPARE`) in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly. 
+**Important:** sling will search for the outputs of the preparation step (`ID_prep_PREPARE`) in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly. 
 
 ```bash
 sling prepare ID_prep ID_toxins toxins --cpu 20 -o /directory/same/as/prepare/
@@ -226,7 +226,7 @@ or
 
 The [output directory](filter#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag.
 
-**Important:** POSH will search for the outputs of the preparation step and scanning step in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly. 
+**Important:** sling will search for the outputs of the preparation step and scanning step in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly. 
 
 ```bash
 sling filter ID_prep ID_toxins ID_toxins_2 toxins -o /directory/same/as/prepare_and_scan/
@@ -274,7 +274,7 @@ sling filter ID_prep ID_custom ID_custom_2t req_file.txt -Mo 30 -Md 500 -t upstr
 
 In some cases, the HMM collection used in [scan](scan) may include many different HMM profiles from different gene. You may want to apply an HMM profile specific length requirement. For example, the toxin profiles used in our example are very versatile in their average length in [TADB](https://www.ncbi.nlm.nih.gov/pubmed/20929871). Therefore, we provide a [file containing the expected length of each toxin](https://github.com/ghoresh11/sling/blob/master/sling/data/domains.txt). You can provide a custom file using the `-df` flag for profile specific length requirements.
 
-To define the permitted difference between the profile specific length and a hit to be considered in POSH, modify the `-Mda` flag.
+To define the permitted difference between the profile specific length and a hit to be considered in sling, modify the `-Mda` flag.
 
 **Example:** In the example directory, the file `profile_length` sets the average expected length of hits with the _ACR_tran_ domain at 1200 aa. By setting the `-Mda` flag to 250, we only accept ORFs which are between 950 and 1450 aa long:
 
@@ -285,7 +285,7 @@ sling filter ID_prep ID_custom ID_custom_2 req_file.txt -df profile_length -Mda 
 
 ### Ignoring HMM profiles from scan step
 
-If you have included many HMM profiles in the scanning step for thoroughness, and at this stage you do not wish to carry on with all the profiles for downstream analysis, you can provide POSH with a plain text file of all the profiles to ignore separated by a new line with the `-di` flag.
+If you have included many HMM profiles in the scanning step for thoroughness, and at this stage you do not wish to carry on with all the profiles for downstream analysis, you can provide sling with a plain text file of all the profiles to ignore separated by a new line with the `-di` flag.
 
 ```bash
 sling filter ID_prep ID_toxins ID_toxins_2 toxins -di /path/to/file/profiles_to_ignore.txt
@@ -317,7 +317,7 @@ or
 
 The [output directory](group#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag.
 
-**Important:** POSH will search for the outputs of the filtering step in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly. 
+**Important:** sling will search for the outputs of the filtering step in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly. 
 
 
 ```bash
