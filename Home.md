@@ -1,1 +1,53 @@
-Welcome to the sling wiki!
+# POSH
+
+POSH identifies operons by searching for a single gene essential to the operon function, along with its neighbours in a rule-defined proximity. Examining this subset of genes enables us to understand the basic diversity of the operons in a large dataset.
+
+The input are the assembled genomes in FASTA format, and optionally, a GFF file containing the genome annotation to increase sensitivity, a set of HMM profiles for the conserved gene being searched for and a list of structural parameters.
+
+## Installation
+`sling` has the following dependencies which need to be installed:
+* [python](https://www.python.org/downloads/) version >= 2.7.13
+* [HMMER](http://hmmer.org/download.html) version >= 3.1b2
+* [BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) version >= 2.6.0
+
+Download the latest release from the github:
+
+```git clone https://github.com/ghoresh11/sling.git```
+
+cd into the repository:
+
+```cd sling```
+
+run installation:
+
+```python setup.py install```
+
+## Usage
+
+### Quick start
+
+Please refer to the [tutorial](use_cases) for a quick start and example on using POSH.
+
+### Running POSH
+
+#### [run](run): 
+
+Please refer to the [run](run) manual page for full details on running POSH in a single command.
+
+#### Step by step: 
+
+For more details on running POSH step by step manually, refer to the following:
+1. [[prepare|prepare]]: process FASTA files (and optional GFF files) for search.
+2. [[scan|scan]]: Scan ORFs for HMM profiles using HMMER.
+3. [[filter|filter]]: filter the scan results and annotate each strain.
+4. [[group|group]]: use sequence similarity networks to group the results.
+
+**Important:** There are situations in which running the steps separately is useful. The scanning step is time consuming, therefore, if you wish to test different requirements for the filtering and grouping, simply run the [filter](filter) and [group](group) steps with different parameter (rather than rerunning the whole pipeline).
+
+## References
+
+[HMMER](http://hmmer.org/download.html): Eddy SR. Accelerated Profile HMM Searches. Pearson WR, editor. PLoS Comput Biol. 2011;7: e1002195.
+
+[BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download): Altschul SF, Gish W, Miller W, Myers EW, Lipman DJ. Basic local alignment search tool. J Mol Biol. 1990;215: 403–410.
+
+[ITOL](http://itol.embl.de/): Letunic I, Bork P. Interactive tree of life (iTOL) v3: an online tool for the display and annotation of phylogenetic and other trees. Nucleic Acids Res. 2016;44: W242–5.
