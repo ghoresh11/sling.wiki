@@ -17,7 +17,7 @@
 
 ## Inputs
 
-[requirement file](requirement_file)
+[Structural Requirements](requirement_file)
 
 ## Outputs
 ### Filter
