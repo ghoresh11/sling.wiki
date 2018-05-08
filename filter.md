@@ -16,7 +16,7 @@ sling filter <prep_id> <scan_id> <filter_id> <req> [options]
 
 ```<filter_id>```: ID given by the user for the this filtering step (can be the same as previous IDs).
 
-```<req>``` : the name of a built-in requirement file `[toxins, RND_pump]` OR a path to a requirement file for a custom search. For details refer to [requirement file](requirement_file).
+```<hmm_db>``` : the name of a built-in requirement file `[toxins, RND_pump]` OR a path to a custom HMM collection.
 
 [Tutorial](use_cases#filter)
 
@@ -41,7 +41,7 @@ To generate reports with hits that were discarded, you must call `filter` with t
 * `-df, --domains_file FILE`: tab delimited file of HMMER profiles and the expected length of their hits ([example](https://github.com/ghoresh11/sling/blob/master/sling/data/domains.txt)). Names of profiles should match names in the original HMM profile collection.
 * `-di, --domains_to_ignore FILE`: a file with a list of profiles in the original HMM library to ignore in this step.
 
-### Overriding requirement file: 
+### Overriding default requirements: 
 
 The following options can be used to override the parameters in the [requirement file](requirement_file):
 * `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]` 
