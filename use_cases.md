@@ -19,21 +19,21 @@ Note that the basenames of the corresponding GFF and FASTA files match. The desc
 To run a complete search using one of the built-in HMM collections (`toxins`,`RND_pump`):
 
 ```bash
-sling run ID1 genomes/ toxins toxins --cpu 20
+sling run ID1 genomes/ toxins --cpu 20
 ```
 
 `ID1` is the ID for this run. 
 
 `genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, sling will run the analysis only on the six-frame translated genomes.
 
-`toxins` is the name of a built-in HMM collection and the name of a built-in requirement file. 
+`toxins` is the name of a built-in HMM collection
 
 `--cpu` is an optional flag to allocate the number of CPUs for this run. We recommend supplying a sufficient number of CPUs to improve performance.
 
 The [output directories](run#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag:
 
 ```bash
-sling run ID1 genomes/ toxins toxins --cpu 20 -o /some/other/directory/
+sling run ID1 genomes/ toxins --cpu 20 -o /some/other/directory/
 ```
 
 #### Overriding built-in requirements
@@ -43,21 +43,15 @@ If you would like to override the structural requirements for the built-in HMM c
 For example, to modify the maximum overlap to 30 bp and maximum distance to 500 bp:
 
 ```bash
-sling run ID1 genomes/ toxins toxins --cpu 20 -Mo 30 -Md 500
-```
-
-Alternatively, if you would like to override all requirements, you may provide a custom [requirement file](requirement_file) and provide it as the last argument in `run`:
-
-```bash
-sling run ID1 genomes/ toxins path/to/requirement_file --cpu 20
+sling run ID1 genomes/ toxins --cpu 20 -Mo 30 -Md 500
 ```
 
 ### Custom collections
 
-To run a complete search using a custom HMM collection:
+To run a complete search using a custom HMM collection and default structural requirements:
 
 ```bash
-sling run ID2 genomes/ hmm_file req_file.txt --cpu 20
+sling run ID2 genomes/ hmm_file --cpu 20
 ```
 
 `ID2` is the ID for this run. 
@@ -65,8 +59,6 @@ sling run ID2 genomes/ hmm_file req_file.txt --cpu 20
 `genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, sling will run the analysis only on the six-frame translated genomes.
 
 `hmm_file` is the path to a file containing the HMM profiles. In this example, the HMM profile of the _ACR_tran_ Pfam domain is provided in the file `hmm_file` in the `example` directory. The HMM file should be in standard HMMER3 format, as described in the [HMMER User Guide](http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
-
-`req_file.txt` is the path to a requirements file containing all the structural parameters. In this example, the requirements are provided in the file `req_file.txt` in the `example` directory.
 
 `--cpu` is an optional flag to allocate the number of CPUs for this run. We recommend supplying a sufficient number of CPUs to improve performance.
 
@@ -81,13 +73,13 @@ sling run ID2 genomes/ hmm_file req_file.txt  --cpu 20 -o /some/other/directory/
 To report discarded hits, ensure to add the `-u` flag:
 
 ```bash
-sling run ID1 genomes/ toxins toxins --cpu 20 -u
+sling run ID1 genomes/ toxins --cpu 20 -u
 ```
 
 or
 
 ```bash
-sling run ID2 genomes/ hmm_file req_file.txt  --cpu 20 -u
+sling run ID2 genomes/ hmm_file  --cpu 20 -u
 ```
 
 ### ITOL files
@@ -95,13 +87,13 @@ sling run ID2 genomes/ hmm_file req_file.txt  --cpu 20 -u
 To generate files that can be loaded into ITOL, add the `-it` flag:
 
 ```bash
-sling run ID1 genomes/ toxins toxins --cpu 20 -it
+sling run ID1 genomes/ toxins --cpu 20 -it
 ```
 
 or
 
 ```bash
-sling run ID2 genomes/ hmm_file req_file.txt  --cpu 20 -it
+sling run ID2 genomes/ hmm_file --cpu 20 -it
 ```
 
 Below, more specific options are described per task. These options can also be called using the `run` task.
@@ -205,10 +197,10 @@ To run only the filtering step:
 sling filter ID_prep ID_toxins ID_toxins_2 toxins
 ```
 
-or
+or for using default flexible parameters:
 
 ```bash
-sling filter ID_prep ID_custom ID_custom_2 req_file.txt
+sling filter ID_prep ID_custom ID_custom_2 hmm_file
 ```
 
 
@@ -222,7 +214,7 @@ sling filter ID_prep ID_custom ID_custom_2 req_file.txt
 
 or
 
-`req_file.txt` is the path to a requirements file containing all the structural parameters. In this example, the requirements are provided in the file `req_file.txt` in the `example` directory.
+`hmm_file` is the path to a custom made HMM library file.
 
 The [output directory](filter#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag.
 
@@ -235,7 +227,7 @@ sling filter ID_prep ID_toxins ID_toxins_2 toxins -o /directory/same/as/prepare_
 or
 
 ```bash
-sling filter ID_prep ID_custom ID_custom_2 req_file.txt -o /directory/same/as/prepare_and_scan/
+sling filter ID_prep ID_custom ID_custom_2 hmm_file -o /directory/same/as/prepare_and_scan/
 ```
 
 ### Reporting discarded hits
@@ -249,13 +241,13 @@ sling filter ID_prep ID_toxins ID_toxins_2u toxins -u
 or
 
 ```bash
-sling filter ID_prep ID_custom ID_custom_2u req_file.txt -u
+sling filter ID_prep ID_custom ID_custom_2u hmm_file -u
 ```
 
 
 ### Overriding built-in requirements
 
-If you would like to override the structural requirements for the built-in HMM collections or given in the [requirement file](requirement_file), you can set these requirements using the flags detailed in [filter](filter#overriding-requirement-file).
+If you would like to override the default structural requirements, you can set these requirements using the flags detailed in [filter](filter#overriding-requirement-file).
 
 For example, to modify the maximum overlap to 30 bp and maximum distance to 500 bp and order to upstream:
 
@@ -266,7 +258,7 @@ sling filter ID_prep ID_toxins ID_toxins_2t toxins -Mo 30 -Md 500 -t upstream
 or
 
 ```bash
-sling filter ID_prep ID_custom ID_custom_2t req_file.txt -Mo 30 -Md 500 -t upstream
+sling filter ID_prep ID_custom ID_custom_2t hmm_file -Mo 30 -Md 500 -t upstream
 ```
 
 
@@ -280,7 +272,7 @@ To define the permitted difference between the profile specific length and a hit
 
 
 ```bash
-sling filter ID_prep ID_custom ID_custom_2 req_file.txt -df profile_length -Mda 250
+sling filter ID_prep ID_custom ID_custom_2 hmm_file -df profile_length -Mda 250
 ```
 
 ### Ignoring HMM profiles from scan step
@@ -302,10 +294,10 @@ sling group ID_toxins_2 ID_toxins_3 toxins
 or
 
 ```bash
-sling group ID_custom_2 ID_custom_3 req_file.txt
+sling group ID_custom_2 ID_custom_3 hmm_file
 ```
 
-`ID_toxins_2` or `ID_custom_2` is the ID for the previous filtering step. This grouping step will the previous filtering step's outputs for grouping.
+`ID_toxins_2` or `ID_custom_2` is the ID for the previous filtering step. This grouping step will use the previous filtering step's outputs for grouping.
 
 `ID_toxins_3` or `ID_custom_3` is the ID for this grouping step (for clarity, we use different IDs in each step, however, you may use the same ID for two consecutive steps).
 
@@ -313,7 +305,7 @@ sling group ID_custom_2 ID_custom_3 req_file.txt
 
 or
 
-`req_file.txt` is the path to a requirements file containing all the structural parameters. In this example, the requirements are provided in the file `req_file.txt` in the `example` directory.
+`hmm_file` is the path to a custom made HMM library file.
 
 The [output directory](group#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag.
 
@@ -327,7 +319,7 @@ sling group ID_toxins_2 ID_toxins_3 toxins -o /directory/same_as_filter/
 or
 
 ```bash
-sling group ID_custom_2 ID_custom_3 req_file.txt -o /directory/same_as_filter/
+sling group ID_custom_2 ID_custom_3 hmm_file -o /directory/same_as_filter/
 ```
 
 ### Reporting discarded hits
@@ -341,7 +333,7 @@ sling group ID_toxins_2u ID_toxins_3u toxins -u
 or
 
 ```bash
-sling group ID_custom_2u ID_custom_3u req_file.txt -u
+sling group ID_custom_2u ID_custom_3u hmm_file -u
 ```
 
 ### ITOL files
@@ -355,7 +347,7 @@ sling group ID_toxins_2 ID_toxins_3 toxins -it
 or
 
 ```bash
-sling group ID_custom_2 ID_custom_3 req_file.txt -it
+sling group ID_custom_2 ID_custom_3 hmm_file -it
 ```
 
 ### Overriding built-in requirements
