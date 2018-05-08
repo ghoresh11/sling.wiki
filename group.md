@@ -7,14 +7,14 @@
 ## Usage
 
 ```bash
-sling group <filter_id> <group_id> <req> [options]
+sling group <filter_id> <group_id> <hmm_db> [options]
 ```
 
 ```<filter_id>```: ID given by the user for previous filtering step.
 
 ```<group_id>```: ID given by the user for this grouping step (can be the same as ```<filter_id>```).
 
-```<req>``` : the name of a built-in requirement file `[toxins, RND_pump]` OR a path to a requirement file for a custom search. For full details refer to [requirement file](requirement_file).
+```<hmm_db>``` : the name of the built in use-cases `[toxins, RND_pump]` OR a path to a custom HMM library. 
 
 [Tutorial](use_cases#group)
 
@@ -49,7 +49,7 @@ To generate files with hits that can be loaded directly into [ITOL](http://itol.
 * `-mi, --min_identity INT`:  Minimum BLAST identity to use for an edge in the sequence similarity network. Default: 30.
 * `-s, --sep CHAR`: separator to use in the output file. Default: `,`
 
-### Overriding requirement file: 
+### Overriding default requirements: 
 
 The following options can be used to override the parameters in the [requirement file](requirement_file):
 * `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]` 
