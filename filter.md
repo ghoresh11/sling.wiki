@@ -16,7 +16,7 @@ sling filter <prep_id> <scan_id> <filter_id> <req> [options]
 
 ```<filter_id>```: ID given by the user for the this filtering step (can be the same as previous IDs).
 
-```<hmm_db>``` : the name of a built-in requirement file `[toxins, RND_pump]` OR a path to a custom HMM collection.
+```<hmm_db>``` : the name of a built-in use cases `[toxins, RND_pump]` OR a path to a custom HMM collection.
 
 [Tutorial](use_cases#filter)
 
