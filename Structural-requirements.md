@@ -1,4 +1,4 @@
-The custom requirement file should be a plain text, tab delimited file consisting of the following parameters ([example](https://github.com/ghoresh11/sling/blob/master/sling/data/toxins.txt)):
+The following structural requirements can be given to SLING
 
 
 | Parameter             | Description                                                    | Note                                       |
@@ -13,5 +13,3 @@ The custom requirement file should be a plain text, tab delimited file consistin
 | `min_upstream_length `  | Minimum length of the upstream partner ORF in amino-acids      | Not required when using `[downstream]` order |
 | `max_upstream_length`   | Maximum length of the upstream partner ORF in amino-acids      | Not required when using `[downstream]` order |
 | `max_diff_avg_length`   | Maximum difference from expected length of a hit               |                       |
-
-**Note:** The order of the parameters in the file does not matter.
