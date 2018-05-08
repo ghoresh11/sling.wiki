@@ -7,7 +7,7 @@
 ## Usage
 
 ```bash
-sling run <run_id> <input_dir> <hmm_db> <req> [options]
+sling run <run_id> <input_dir> <hmm_db> [options]
 ```
 
 ```<run_id>```: ID given by the user for this run.
@@ -15,8 +15,6 @@ sling run <run_id> <input_dir> <hmm_db> <req> [options]
 ```<input_dir>``` : path to the directory containing all the genomes to be processed. The basenames of the corresponding GFF and FASTA files must be the same. The descriptors in the first column of the GFF file must match the FASTA contig descriptors. Only CDSs will be taken from the GFF files. For details on GFF file format please refer to [GFF/GTF File Format](https://www.ensembl.org/info/website/upload/gff.html).
 
 ```<hmm_db>``` : the name of an HMM collection built-in sling (```[toxins, RND_pump]```) OR a path to a custom file of HMMs. The HMM file should be in standard HMMER3 format, as described in the [HMMER User Guide](http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
-
-```<req>``` : the name of a built-in requirement file `[toxins, RND_pump]` OR a path to a requirement file for a custom search. For details refer to [requirement file](requirement_file).
 
 [Tutorial](use_cases#run)
 
@@ -55,7 +53,7 @@ Four directories will be created in the working directory, for each step of the 
 * `-mbe, --min_blast_evalue FLOAT`:  Minimum BLAST evalue to use for an edge in the sequence similarity network. Default: 0.01. 
 * `-mi, --min_identity INT`:  Minimum BLAST identity to use for an edge in the sequence similarity network. Default: 30.
 
-### Overriding requirement file: 
+### Overriding default requirements: 
 
 The following options can be used to override the parameters in the [requirement file](requirement_file):
 * `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]` 
