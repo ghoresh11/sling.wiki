@@ -10,6 +10,7 @@ Please email me the HMM library and structural requirements to [gh11@sanger.ac.u
 
 ## Contribute to git rep
 
+### Fork the SLING repository
 1. Go to the sling [git repository](https://github.com/ghoresh11/sling)
 2. Click on "Fork" on the top right corner.
 3. Open a shell/terminal
@@ -31,5 +32,16 @@ cd sling
 ```bash
 git remote add ghoresh11 git@github.com:ghoresh11/sling.git
 ```
+
+### Make changes
+
+1. Go into the directory:
+``` cd sling/```
+2. Add the name of your database to the ```utils.py``` file:
+```python
+databases = ["toxins", "RND_pump","your_new_collection"]
+```
+
+
 
 
