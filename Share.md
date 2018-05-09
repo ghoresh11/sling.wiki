@@ -68,7 +68,7 @@ git add sling/
 3. Commit the changes:
 
 ```bash
-git commit -m "username added HMM library and requirement files for new_collection
+git commit -m "username added HMM library and requirement files for new_collection"
 ```
 
 
