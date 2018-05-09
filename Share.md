@@ -40,10 +40,14 @@ git remote add ghoresh11 git@github.com:ghoresh11/sling.git
 ``` cd sling/```
 2. Add the name of your database to the ```utils.py``` file:
 ```python
-databases = ["toxins", "RND_pump","your_new_collection"]
+databases = ["toxins", "RND_pump","new_collection"]
 ```
+
+Where ```new_collectio``` is a name of your choice.
+
 3. Go into the data directory ```cd data/```.
-4. Add the the HMM library files (including outputs of hmmpress) to the data folder with the same name ```your_new_collection``` and a requirement file names ```your_new_collection.txt```.
+
+4. Add the the HMM library files (including outputs of hmmpress) to the data folder with the same name ```new_collection``` and a requirement file named ```new_collection.txt```.
 
 (Please copy the template from ```toxins.txt``` or ```default.txt```.)
 
@@ -64,7 +68,7 @@ git add sling/
 3. Commit the changes:
 
 ```bash
-git commit -m "username added HMM library and requirement files for my_new_collection
+git commit -m "username added HMM library and requirement files for new_collection
 ```
 
 
