@@ -71,6 +71,13 @@ git add sling/
 git commit -m "username added HMM library and requirement files for new_collection"
 ```
 
+4. Push your changes:
+
+```bash
+git push
+```
+
+
 
 
 
