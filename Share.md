@@ -41,6 +41,9 @@ git remote add ghoresh11 git@github.com:ghoresh11/sling.git
 ```python
 databases = ["toxins", "RND_pump","your_new_collection"]
 ```
+3. Go into the data directory ```cd data/```.
+4. Add the the HMM library file to the data folder with the same name ```your_new_collection``` and a requirement file names ```your_new_collection.txt```.
+* Please copy the template from ```toxins.txt``` or ```default.txt```.
 
 
 
