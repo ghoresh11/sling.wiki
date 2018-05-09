@@ -21,7 +21,8 @@ git clone https://github.com/your_git_username/sling.git
 ```
 
 Note to add your username to the link
-5. CD into the repository
+
+5. Go into the repository
 
 ```bash 
 cd sling
