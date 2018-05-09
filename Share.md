@@ -7,3 +7,16 @@ You may share your collections via email or by uploading directly to git.
 ## email
 
 Please email me the HMM library and structural requirements to [gh11@sanger.ac.uk](gh11@sanger.ac.uk).
+
+## Contribute to git rep
+
+1. Go to the sling [git repository](https://github.com/ghoresh11/sling)
+2. Click on "Fork" on the top right corner.
+3. Open a shell/terminal
+4. Clone your forked repository locally:
+```git clone https://github.com/your_git_username/sling.git```
+Note to add your username to the link
+5. CD into the repository
+```cd sling```
+
+
