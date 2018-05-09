@@ -43,7 +43,7 @@ git remote add ghoresh11 git@github.com:ghoresh11/sling.git
 databases = ["toxins", "RND_pump","new_collection"]
 ```
 
-Where ```new_collectio``` is a name of your choice.
+Where ```new_collection``` is a descriptive name of your choice.
 
 3. Go into the data directory ```cd data/```.
 
