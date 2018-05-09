@@ -47,6 +47,25 @@ databases = ["toxins", "RND_pump","your_new_collection"]
 
 (Please copy the template from ```toxins.txt``` or ```default.txt```.)
 
+### Upload your changes
+
+1. Go back to the sling home:
+
+```bash
+cd  ../../
+```
+
+2. Add the files you've changed:
+
+```bash
+git add sling/
+```
+
+3. Commit the changes:
+
+```bash
+git commit -m "username added HMM library and requirement files for my_new_collection```
+
 
 
 
