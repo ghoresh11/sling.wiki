@@ -1,1 +1,0 @@
-how to share your HMM library and structural requirements
