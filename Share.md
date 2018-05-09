@@ -26,4 +26,10 @@ Note to add your username to the link
 cd sling
 ```
 
+6. Add connection to original repository:
+
+```bash
+git remote add ghoresh11 git@github.com:ghoresh11/sling.git
+```
+
 
