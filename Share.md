@@ -6,7 +6,7 @@ You may share your collections via email or by uploading directly to git.
 
 ## email
 
-Please email me the HMM library and structural requirements to [gh11@sanger.ac.uk](gh11@sanger.ac.uk).
+Please email the HMM library and structural requirements to [gh11@sanger.ac.uk](gh11@sanger.ac.uk).
 
 ## Contribute to git rep
 
