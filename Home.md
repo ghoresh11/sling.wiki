@@ -50,6 +50,10 @@ For more details on running sling step by step manually, refer to the following:
 
 **Important:** There are situations in which running the steps separately is useful. The scanning step is time consuming, therefore, if you wish to test different requirements for the filtering and grouping, simply run the [filter](filter) and [group](group) steps with different parameter (rather than rerunning the whole pipeline).
 
+## Share
+
+If you have constructed your own HMM library and structural requirements and would like to have them added to SLING, please contact [gh11@sanger.ac.uk](gh11@sanger.ac.uk).
+
 ## References
 
 [HMMER](http://hmmer.org/download.html): Eddy SR. Accelerated Profile HMM Searches. Pearson WR, editor. PLoS Comput Biol. 2011;7: e1002195.
