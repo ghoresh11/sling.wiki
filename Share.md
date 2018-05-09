@@ -15,11 +15,15 @@ Please email me the HMM library and structural requirements to [gh11@sanger.ac.u
 3. Open a shell/terminal
 4. Clone your forked repository locally:
 
-```git clone https://github.com/your_git_username/sling.git```
+```bash
+git clone https://github.com/your_git_username/sling.git
+```
 
 Note to add your username to the link
 5. CD into the repository
 
-```cd sling```
+```bash 
+cd sling
+```
 
 
