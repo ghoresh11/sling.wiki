@@ -15,7 +15,7 @@ Where:
 
 ```<structural requirements>```: List of specific structural requirements for this collection. If not given, default flexible requirements are used. For requirement refer to [structural requirements](requirements).
 
-If you would like to apply the changes to the local git repository, provide SLING with the path to the local git repository using the flag `--sling_dir`:
+If you would like to apply the changes to the local git repository, provide SLING with the path to the local repository using the flag `--sling_dir`:
 
 ```bash
 sling create_db <name> <hmm_file> --sling_dir <sling_dir> <options: structural_requirements>
