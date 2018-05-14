@@ -15,10 +15,6 @@
 
 4. [group](group)
 
-## Inputs
-
-[structural requirements](requirement_file)
-
 ## Outputs
 ### Filter
 
