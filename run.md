@@ -56,7 +56,7 @@ Four directories will be created in the working directory, for each step of the 
 ### Overriding default requirements: 
 
 The following options can be used to override the parameters in the [requirement file](requirement_file):
-* `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]` 
+* `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]`. Default:
 * `-Mo, --max_overlap INT`: Maximum overlap between a hit and its partner(s) in basepairs 
 * `-Md, --max_distance INT`: Maximum distance between a hit and its partner(s) in basepairs 
 * `-mhl, --min_hit_length INT`: Minimum length of a hit ORF in amino acids  
