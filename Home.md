@@ -66,9 +66,7 @@ sling create_db <name> <hmm_file> --sling_dir <sling_dir> <options: structural_r
 
 ```<structural requirements>```: List of specific structural requirements for this collection. If not given, default flexible requirements are used. For list of requirements refer to ...
 
-After running this command, the new collection will be installed locally and can be uploaded to the git repository using a pull request.
-
-
+After running this command, the new collection will be installed locally and can be uploaded to the git repository. For full details please refer to [create_db](create_db).
 
 ## References
 
