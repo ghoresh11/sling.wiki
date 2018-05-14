@@ -19,7 +19,9 @@
 
 [create_db](create_db)
 
-## [Structural Requirements](requirements)
+## Input
+
+[Structural Requirements](requirements)
 
 ## Outputs
 ### Filter
