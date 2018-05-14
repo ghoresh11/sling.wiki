@@ -21,7 +21,14 @@ If you would like to apply the changes to the local git repository, provide SLIN
 sling create_db <name> <hmm_file> --sling_dir <sling_dir> <options: structural_requirements>
 ```
 
-After running this command, the new collection will be installed and available locally. You can now run SLING with the new built-in collection:
+After running this command, the new collection will be installed and available locally. You can check this by running:
+
+```bash
+sling view_dbs
+```
+
+
+You can now run SLING with the new built-in collection:
 
 ```bash
 sling run id genomes <name> <options>
