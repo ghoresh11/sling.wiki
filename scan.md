@@ -18,6 +18,12 @@ sling scan <prep_id> <scan_id> <hmm_db> [options]
 
 ```<hmm_db>``` : the name of an HMM collection built-in sling (```[toxins, RND_pump]```) OR a path to a custom file of HMMs. The HMM file should be in standard HMMER3 format, as described in the [HMMER User Guide](http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
 
+To view all available built in collections and their parameters call:
+
+```bash
+sling view_dbs
+```
+
 To improve performance, ensure you modify the ```--cpu``` option (below) and that your executor is allocated a sufficient number of CPUs.
 
 [Tutorial](use_cases#scan)
