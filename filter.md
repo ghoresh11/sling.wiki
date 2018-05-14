@@ -18,6 +18,12 @@ sling filter <prep_id> <scan_id> <filter_id> <req> [options]
 
 ```<hmm_db>``` : the name of a built-in use cases `[toxins, RND_pump]` OR a path to a custom HMM collection.
 
+To view all available built in collections and their parameters call:
+
+```bash
+sling view_dbs
+```
+
 [Tutorial](use_cases#filter)
 
 ## Output
