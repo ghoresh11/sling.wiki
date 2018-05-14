@@ -55,10 +55,20 @@ For more details on running sling step by step manually, refer to the following:
 If you have constructed your own HMM library and structural requirements you can add your collection as a built-in collection into SLING and contribute to the git repository:
 
 ```bash
-sling create_db collection_name hmm_file --sling_dir path/to/sling/download <optional_structural_requirements>
+sling create_db <name> <hmm_file> --sling_dir <sling_dir> <options: structural_requirements>
 ```
 
-Where:
+```<collection_name>```: Custom name for this collection
+
+```<hmm_db>``` : File of HMM profiles. The HMM file should be in standard HMMER3 format, as described in the [HMMER User Guide](http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
+
+```<sling_dir>```: Path to the local SLING git repository
+
+```<structural requirements>```: List of specific structural requirements for this collection. If not given, default flexible requirements are used. For list of requirements refer to ...
+
+After running this command, the new collection will be installed locally and can be uploaded to the git repository using a pull request.
+
+
 
 ## References
 
