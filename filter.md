@@ -43,7 +43,7 @@ To generate reports with hits that were discarded, you must call `filter` with t
 
 ### Overriding default requirements: 
 
-The following options can be used to override the parameters in the [requirement file](requirement_file):
+The following options can be used to override the default (structural requirements)[requirements]:
 * `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]` 
 * `-Mo, --max_overlap INT`: Maximum overlap between a hit and its partner(s) in basepairs 
 * `-Md, --max_distance INT`: Maximum distance between a hit and its partner(s) in basepairs 
