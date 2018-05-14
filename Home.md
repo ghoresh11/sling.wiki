@@ -52,12 +52,13 @@ For more details on running sling step by step manually, refer to the following:
 
 ## Contribute HMM collection and structural requirements
 
-If you have constructed your own HMM library and structural requirements you can add your collection as a built-in collection by running the command:
+If you have constructed your own HMM library and structural requirements you can add your collection as a built-in collection into SLING and contribute to the git repository:
 
 ```bash
-sling create_db collection_name hmm_file path/to/sling/download <options>
+sling create_db collection_name hmm_file --sling_dir path/to/sling/download <optional_structural_requirements>
 ```
-please contact [gh11@sanger.ac.uk](gh11@sanger.ac.uk).
+
+Where:
 
 ## References
 
