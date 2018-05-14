@@ -13,7 +13,7 @@ Where:
 
 ```<hmm_db>``` : File of HMM profiles. The HMM file should be in standard HMMER3 format, as described in the [HMMER User Guide](http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
 
-```<structural requirements>```: List of specific structural requirements for this collection. If not given, default flexible requirements are used. For requirement refer to [structural requirements](requirements).
+```<structural requirements>```: List of specific structural requirements for this collection. If not given, default flexible requirements are used. For options please refer to [structural requirements](requirements).
 
 If you would like to apply the changes to the local git repository, provide SLING with the path to the local repository using the flag `--sling_dir`:
 
