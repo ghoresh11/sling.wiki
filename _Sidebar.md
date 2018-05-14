@@ -15,7 +15,7 @@
 
 4. [group](group)
 
-## Contribute
+## Create built-in collection
 
 [create_db](create_db)
 
