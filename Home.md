@@ -48,7 +48,7 @@ For more details on running sling step by step manually, refer to the following:
 3. [[filter|filter]]: filter the scan results and annotate each strain.
 4. [[group|group]]: use sequence similarity networks to group the results.
 
-**Important:** There are situations in which running the steps separately is useful. The scanning step is time consuming, therefore, if you wish to test different requirements for the filtering and grouping, simply run the [filter](filter) and [group](group) steps with different parameter (rather than rerunning the whole pipeline).
+**Important:** There are situations in which running the steps separately is useful. The scanning step is time consuming, therefore, if you wish to test different requirements for the filtering and grouping, simply run the [filter](filter) and [group](group) steps with different parameters (rather than rerunning the whole pipeline).
 
 ## Contribute HMM collection and structural requirements
 
@@ -64,7 +64,7 @@ sling create_db <name> <hmm_file> --sling_dir <sling_dir> <options: structural_r
 
 ```<sling_dir>```: Path to the local SLING git repository
 
-```<structural requirements>```: List of specific structural requirements for this collection. If not given, default flexible requirements are used. For list of requirements refer to ...
+```<structural requirements>```: List of specific structural requirements for this collection. If not given, default flexible requirements are used. For requirement refer to [structural requirements](requirements).
 
 After running this command, the new collection will be installed locally and can be uploaded to the git repository. For full details please refer to [create_db](create_db).
 
