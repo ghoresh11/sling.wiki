@@ -44,6 +44,7 @@ To generate files with hits that can be loaded directly into [ITOL](http://itol.
 
 * `-u, --unfit`: call to report discarded hits.
 * `-o, --out_dir PATH`:  path to output directory. Default: working directory.
+* ```-c, --cpu INT```: number of CPUs to use. Default: 2.
 * `-it, --save_to_ITOL`:  call to generate files that can be loaded into ITOL.
 * `-mbe, --min_blast_evalue FLOAT`:  Minimum BLAST evalue to use for an edge in the sequence similarity network. Default: 0.01. 
 * `-mi, --min_identity INT`:  Minimum BLAST identity to use for an edge in the sequence similarity network. Default: 30.
