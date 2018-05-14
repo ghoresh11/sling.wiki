@@ -1,4 +1,4 @@
-Structural Requirements
+# Structural Requirement (options)
 
 | Name                    | Flag                        | Description                                                                               | Flexible defaults |
 |-------------------------|-----------------------------|-------------------------------------------------------------------------------------------|-------------------|
