@@ -16,6 +16,12 @@ sling group <filter_id> <group_id> <hmm_db> [options]
 
 ```<hmm_db>``` : the name of the built in use-cases `[toxins, RND_pump]` OR a path to a custom HMM library. 
 
+To view all available built in collections and their parameters call:
+
+```bash
+sling view_dbs
+```
+
 [Tutorial](use_cases#group)
 
 ## Output
