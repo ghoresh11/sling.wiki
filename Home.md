@@ -50,7 +50,7 @@ For more details on running sling step by step manually, refer to the following:
 
 **Important:** There are situations in which running the steps separately is useful. The scanning step is time consuming, therefore, if you wish to test different requirements for the filtering and grouping, simply run the [filter](filter) and [group](group) steps with different parameter (rather than rerunning the whole pipeline).
 
-## Share
+## Contribute HMM collection and structural requirements
 
 If you have constructed your own HMM library and structural requirements you can add your collection as a built-in collection by running the command:
 
