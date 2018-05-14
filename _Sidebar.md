@@ -19,6 +19,8 @@
 
 [create_db](create_db)
 
+[view_dbs](view_dbs)
+
 ## Input
 
 [Structural Requirements](requirements)
