@@ -52,8 +52,8 @@ To generate files with hits that can be loaded directly into [ITOL](http://itol.
 
 ### Overriding default requirements: 
 
-The following options can be used to override the parameters in the [requirement file](requirement_file):
-* `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]` 
+The following options can be used to override the default parameters:
+* `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]`. Default: either.
 
 #### Changing Blast+ command
 
