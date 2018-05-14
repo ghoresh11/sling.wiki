@@ -55,16 +55,17 @@ Four directories will be created in the working directory, for each step of the 
 
 ### Overriding default requirements: 
 
-The following options can be used to override the parameters in the [requirement file](requirement_file):
-* `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]`. Default:
-* `-Mo, --max_overlap INT`: Maximum overlap between a hit and its partner(s) in basepairs 
-* `-Md, --max_distance INT`: Maximum distance between a hit and its partner(s) in basepairs 
-* `-mhl, --min_hit_length INT`: Minimum length of a hit ORF in amino acids  
-* `-Mhl, --max_hit_length INT`: Maximum length of a hit ORF in amino acids  
-* `-mul, --min_upstream_length INT`: Minimum length of the upstream partner ORF in amino-acids 
-* `-Mul, --max_upstream_length INT`: Maximum length of the upstream partner ORF in amino-acids 
-* `-mdl, --min_downstream_length INT`: Minimum length of the downstream partner ORF in amino-acids
-* `-Mdl, --max_downstream_length INT`: Maximum length of the downstream partner ORF in amino-acids 
-* `-Mda, --max_diff_avg_length INT`: Maximum difference from expected length of a hit 
+
+The following options can be used to override the default [structural requirements](requirements):
+* `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]`. Default: either. 
+* `-Mo, --max_overlap INT`: Maximum overlap between a hit and its partner(s) in basepairs. Default: 300
+* `-Md, --max_distance INT`: Maximum distance between a hit and its partner(s) in basepairs. Default: 10000000
+* `-mhl, --min_hit_length INT`: Minimum length of a hit ORF in amino acids. Default: 1
+* `-Mhl, --max_hit_length INT`: Maximum length of a hit ORF in amino acids. Default: 10000000
+* `-mul, --min_upstream_length INT`: Minimum length of the upstream partner ORF in amino-acids. Default: 1
+* `-Mul, --max_upstream_length INT`: Maximum length of the upstream partner ORF in amino-acids. Default: 10000000
+* `-mdl, --min_downstream_length INT`: Minimum length of the downstream partner ORF in amino-acids. Default: 1
+* `-Mdl, --max_downstream_length INT`: Maximum length of the downstream partner ORF in amino-acids. Default: 10000000
+* `-Mda, --max_diff_avg_length INT`: Maximum difference from expected length of a hit. Default: 10000000
 
 
