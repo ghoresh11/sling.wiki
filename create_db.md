@@ -1,3 +1,8 @@
+# Custom HMM libraries and structural requirements
+
+[[https://github.com/ghoresh11/sling/blob/master/figs/hmm_library.png.png]]
+Construction of HMM profiles and structural requirements for SLING input. A A collection of known target genes is required taken from existing databases (toxins; TADB, RND pumps; Uniprot), a literature search or other sources. B HMM profiles can be generated directly from the target sequences using HMMER hmmpress or can be scanned by HMMER hmmscan against existing HMM profile databases, for instance, Pfam. C Structural requirements can be inferred from the target gene sequences, known from prior knowledge or otherwise, be flexible using SLING’s default parameters. 
+
 ## create_db
 
 If you have constructed your own HMM library and structural requirements, you may wish to add their implementation as built into SLING for ease of use and to share with other users.
