@@ -15,23 +15,27 @@ Where:
 
 ```<structural requirements>```: List of specific structural requirements for this collection. If not given, default flexible requirements are used. For options please refer to [structural requirements](requirements).
 
-If you would like to apply the changes to the local git repository, provide SLING with the path to the local repository using the flag `--sling_dir`:
-
-```bash
-sling create_db <name> <hmm_file> --sling_dir <sling_dir> <options: structural_requirements>
-```
-
 After running this command, the new collection will be installed and available locally. You can check this by running:
 
 ```bash
 sling view_dbs
 ```
 
-
 You can now run SLING with the new built-in collection:
 
 ```bash
 sling run id genomes <name> <options>
 ```
+
+## Contributing to the git repository
+
+If you would like to apply the changes to the local git repository, fork the repository and provide SLING with the path to the forked repository using the flag `--sling_dir`:
+
+```bash
+sling create_db <name> <hmm_file> --sling_dir <sling_dir> <options: structural_requirements>
+```
+
+You can then create a pull request to upload the modified files.
+
 
 You may also share your contribution by creating a pull request to the SLING repository.
