@@ -42,6 +42,14 @@ Four directories will be created in the working directory, for each step of the 
 * `-s, --sep CHAR`: separator to use in the output file. Default: `,`
 * `-it, --save_to_ITOL`:  call to generate files that can be loaded into ITOL.
 
+### Executables
+
+* `--hmmsearch`:  hmmsearch executable for HMMER. Change here to `hmmscan` if wish to run scan instead of search. Beware that hmmscan is much slower than hmmsearch. [Default: hmmsearch]
+* `--hmmpress`:  hmmpress executable for HMMER (required when running `hmmscan`). [Default: hmmpress].
+* `--makeblastdb`:  makeblastdb executable for BLAST+. [Default: makeblastdb].
+* `--blastp:  call to generate files that can be loaded into ITOL. [Default: blastp].
+
+
 ### Preparation step options
 * ```-fs, --fasta_suffix STR ```: suffix of the FASTA files in ```<input_dir>```. Default: ".fasta"
 * ```-gs, --gff_suffix STR```: suffix of the GFF files in the ```<input_dir>```. Default: ".gff"
