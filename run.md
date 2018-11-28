@@ -47,7 +47,7 @@ Four directories will be created in the working directory, for each step of the 
 * `--hmmsearch`:  hmmsearch executable for HMMER. Change here to `hmmscan` if wish to run scan instead of search. Beware that hmmscan is much slower than hmmsearch. [Default: hmmsearch]
 * `--hmmpress`:  hmmpress executable for HMMER (required when running `hmmscan`). [Default: hmmpress].
 * `--makeblastdb`:  makeblastdb executable for BLAST+. [Default: makeblastdb].
-* `--blastp:  call to generate files that can be loaded into ITOL. [Default: blastp].
+* `--blastp`:  call to generate files that can be loaded into ITOL. [Default: blastp].
 
 
 ### Preparation step options
