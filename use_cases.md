@@ -36,6 +36,21 @@ The [output directories](run#output) will be created in the current directory. I
 sling run ID1 genomes/ toxins --cpu 20 -o /some/other/directory/
 ```
 
+#### Changing BLAST+ or HMMER executables
+
+To change the names of the HMMER and BLAST+ executables, change the arguments `--hmmsearch`, `--hmmpress`, `--makeblastdb` and `--blastp`. By default the executable correspond to the varialbe names (i.e.   `hmmsearch`, `hmmpress`, `makeblastdb` and `blastp`).
+
+```bash
+sling run ID genomes/ toxins --hmmsearch hmmsearch3 --blastp blastp3.7 --makeblastdb makeblastdb3.7
+```
+
+If you with to run `hmmscan` instead of `hmmsearch`, simply set the `--hmmsearch` executable to `hmmscan`.
+
+```bash
+sling run ID genomes/ toxins --hmmsearch hmmscan
+```
+
+
 #### Overriding built-in requirements
 
 If you would like to override the structural requirements for the built-in HMM collections, you can set these requirements by the flags detailed in [filter](filter#overriding-requirement-file).
