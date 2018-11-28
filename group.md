@@ -55,6 +55,9 @@ To generate files with hits that can be loaded directly into [ITOL](http://itol.
 * `-mbe, --min_blast_evalue FLOAT`:  Minimum BLAST evalue to use for an edge in the sequence similarity network. Default: 0.01. 
 * `-mi, --min_identity INT`:  Minimum BLAST identity to use for an edge in the sequence similarity network. Default: 30.
 * `-s, --sep CHAR`: separator to use in the output file. Default: `,`
+* `--makeblastdb`:  makeblastdb executable for BLAST+. [Default: `makeblastdb`].
+* `--blastp`:  call to generate files that can be loaded into ITOL. [Default: `blastp`].
+
 
 ### Overriding default requirements: 
 
