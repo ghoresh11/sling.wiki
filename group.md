@@ -64,13 +64,3 @@ To generate files with hits that can be loaded directly into [ITOL](http://itol.
 The following options can be used to override the default parameters:
 * `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]`. Default: either.
 
-#### Changing Blast+ command
-
-By default, sling will call Blast+ using the commands `makeblastdb` and `blastp`. If you use a different alias to these commands, change the CONFIG file in `sling/sling/CONFIG`
-
-```
-blastp     local_blastp_alias
-
-makeblastdb     local_makeblastdb_alias
-```
-
