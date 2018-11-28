@@ -40,15 +40,9 @@ A directory ```<scan_id>_SCAN``` will be created in the working directory. The f
 * ```-o, --out_dir PATH```: PATH to output directory. Default: working directory.
 * ```-c, --cpu INT```: number of CPUs to use. Default: 2. **Increase to improve performance.**
 
-#### Changing HMMER command
+* `--hmmsearch`:  hmmsearch executable for HMMER. Change here to `hmmscan` if wish to run scan instead of search. Beware that hmmscan is much slower than hmmsearch. [Default: hmmsearch]
+* `--hmmpress`:  hmmpress executable for HMMER (required when running `hmmscan`). [Default: hmmpress].
 
-By default, sling will call HMMER using the commands `hmmscan` and `hmmpress`. If you use a different alias to these commands, change the CONFIG file in `sling/sling/CONFIG`
-
-```
-hmmscan     local_hmmscan_alias
-
-hmmpress     local_hmmpress_alias
-```
 
 #### Terminating this command
 
