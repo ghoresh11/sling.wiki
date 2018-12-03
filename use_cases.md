@@ -19,7 +19,7 @@ Note that the basenames of the corresponding GFF and FASTA files match. The desc
 To run a complete search using one of the built-in HMM collections (`toxins`,`RND_pump`):
 
 ```bash
-sling run ID1 genomes/ toxins --cpu 20
+sling run ID1 genomes/ toxins --cpu 8
 ```
 
 `ID1` is the ID for this run. 
@@ -33,7 +33,7 @@ sling run ID1 genomes/ toxins --cpu 20
 The [output directories](run#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag:
 
 ```bash
-sling run ID1 genomes/ toxins --cpu 20 -o /some/other/directory/
+sling run ID1 genomes/ toxins --cpu 8 -o /some/other/directory/
 ```
 
 #### Changing BLAST+ or HMMER executables
@@ -66,7 +66,7 @@ sling run ID1 genomes/ toxins --cpu 20 -Mo 30 -Md 500
 To run a complete search using a custom HMM collection and default structural requirements:
 
 ```bash
-sling run ID2 genomes/ hmm_file --cpu 20
+sling run ID2 genomes/ hmm_file --cpu 8
 ```
 
 `ID2` is the ID for this run. 
@@ -80,7 +80,7 @@ sling run ID2 genomes/ hmm_file --cpu 20
 The [output directories](run#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag:
 
 ```bash
-sling run ID2 genomes/ hmm_file req_file.txt  --cpu 20 -o /some/other/directory/
+sling run ID2 genomes/ hmm_file req_file.txt  --cpu 8 -o /some/other/directory/
 ```
 
 ### Reporting discarded hits
@@ -88,13 +88,13 @@ sling run ID2 genomes/ hmm_file req_file.txt  --cpu 20 -o /some/other/directory/
 To report discarded hits, ensure to add the `-u` flag:
 
 ```bash
-sling run ID1 genomes/ toxins --cpu 20 -u
+sling run ID1 genomes/ toxins --cpu 8 -u
 ```
 
 or
 
 ```bash
-sling run ID2 genomes/ hmm_file  --cpu 20 -u
+sling run ID2 genomes/ hmm_file  --cpu 8 -u
 ```
 
 ### ITOL files
@@ -102,13 +102,13 @@ sling run ID2 genomes/ hmm_file  --cpu 20 -u
 To generate files that can be loaded into ITOL, add the `-it` flag:
 
 ```bash
-sling run ID1 genomes/ toxins --cpu 20 -it
+sling run ID1 genomes/ toxins --cpu 8 -it
 ```
 
 or
 
 ```bash
-sling run ID2 genomes/ hmm_file --cpu 20 -it
+sling run ID2 genomes/ hmm_file --cpu 8 -it
 ```
 
 Below, more specific options are described per task. These options can also be called using the `run` task.
@@ -120,7 +120,7 @@ Below, more specific options are described per task. These options can also be c
 To run only the preparation step on the input genomes:
 
 ```bash
-sling prepare ID_prep genomes/ --cpu 20
+sling prepare ID_prep genomes/ --cpu 8
 ```
 
 `ID_prep` is the ID for this preparation step. 
@@ -132,7 +132,7 @@ sling prepare ID_prep genomes/ --cpu 20
 The [output directory](prepare#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag:
 
 ```bash
-sling prepare ID_prep genomes/ --cpu 20 -o /some/other/directory/
+sling prepare ID_prep genomes/ --cpu 8 -o /some/other/directory/
 ```
 
 ### Using different file extensions or file locations
@@ -140,13 +140,13 @@ sling prepare ID_prep genomes/ --cpu 20 -o /some/other/directory/
 If the FASTA files or GFF files have a different extensions from the standard `.fasta` or `.gff`, you can modify the `-fs` (fasta_suffix) and `-gs` (gff_suffix) flags:
 
 ```bash
-sling prepare ID_prep genomes/ --cpu 20 -fs .fna -gs .gff3
+sling prepare ID_prep genomes/ --cpu 8 -fs .fna -gs .gff3
 ```
 
 If the GFF files are in a different directory from the FASTA files, this can be modified using the `-gd` (gff_directory) flag:
 
 ```bash
-sling prepare ID_prep genomes/ --cpu 20 -gd path/to/gff_files
+sling prepare ID_prep genomes/ --cpu 8 -gd path/to/gff_files
 ```
 
 ### Parameters of the six-frame translation
@@ -160,7 +160,7 @@ The codon table used by [BioPython](http://biopython.org/DIST/docs/tutorial/Tuto
 In this example, the standard translation table will be used and only ORFs that are 50 aa long that start with "ATG" or "TTG" will be considered:
 
 ```bash
-sling prepare ID_prep genomes/ --cpu 20 -mol 50 -sc atg,ttg -ct Standard
+sling prepare ID_prep genomes/ --cpu 8 -mol 50 -sc atg,ttg -ct Standard
 ```
 
 
@@ -169,13 +169,13 @@ sling prepare ID_prep genomes/ --cpu 20 -mol 50 -sc atg,ttg -ct Standard
 To run only the scanning step:
 
 ```bash
-sling scan ID_prep ID_toxins toxins --cpu 20
+sling scan ID_prep ID_toxins toxins --cpu 8
 ```
 
 or
 
 ```bash
-sling scan ID_prep ID_custom hmm_file --cpu 20
+sling scan ID_prep ID_custom hmm_file --cpu 8
 ```
 
 `ID_prep` is the ID for the previous preparation step. This scanning step will use ID3's outputs for scanning.
@@ -195,13 +195,13 @@ The [output directory](scan#output) will be created in the current directory. If
 **Important:** sling will search for the outputs of the preparation step (`ID_prep_PREPARE`) in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly. 
 
 ```bash
-sling prepare ID_prep ID_toxins toxins --cpu 20 -o /directory/same/as/prepare/
+sling prepare ID_prep ID_toxins toxins --cpu 8 -o /directory/same/as/prepare/
 ```
 
 or
 
 ```bash
-sling prepare ID_prep ID_custom hmm_file --cpu 20 -o /directory/same/as/prepare/
+sling prepare ID_prep ID_custom hmm_file --cpu 8 -o /directory/same/as/prepare/
 ``` 
 
 ## Filter
