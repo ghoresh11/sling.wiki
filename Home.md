@@ -36,15 +36,15 @@ run installation:
 
 ### Quick start
 
-Please refer to the [tutorial](use_cases) for a quick start and example on using sling.
+Please refer to the [Quick Start](use_cases) to use sling.
 
 ### Running sling
 
-#### [run](run): 
+#### [run](run):
 
 Please refer to the [run](run) manual page for full details on running sling in a single command.
 
-#### Step by step: 
+#### Step by step:
 
 For more details on running sling step by step manually, refer to the following:
 1. [[prepare|prepare]]: process FASTA files (and optional GFF files) for search.

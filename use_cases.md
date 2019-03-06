@@ -1,152 +1,115 @@
-# Tutorial
+# Quick start
 
-## Example collection
 
-To run the examples, `cd` into the example directory in sling:
-
-```bash
-cd sling/example/
-```
-
-In this directory you will find a directory called `genomes` that has two GFF files and two FASTA files.
-
-Note that the basenames of the corresponding GFF and FASTA files match. The descriptors in the first column of the GFF file match the FASTA contig descriptors. 
-
-## Run
-
-### Built-in collections
-
-To run a complete search using one of the built-in HMM collections (`toxins`,`RND_pump`):
+For a quick-start to search for a built-in collections call:
 
 ```bash
-sling run ID1 genomes/ toxins --cpu 8
+sling run id genomes/ toxins -u --itol
 ```
 
-`ID1` is the ID for this run. 
-
-`genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, sling will run the analysis only on the six-frame translated genomes.
-
-`toxins` is the name of a built-in HMM collection
-
-`--cpu` is an optional flag to allocate the number of CPUs for this run. We recommend supplying a sufficient number of CPUs to improve performance.
-
-The [output directories](run#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag:
+or if using a custom collection of HMMs:
 
 ```bash
-sling run ID1 genomes/ toxins --cpu 8 -o /some/other/directory/
+sling run id genomes/ hmm_file -u --itol
 ```
 
-#### Changing BLAST+ or HMMER executables
+Where genomes is a directory containing either:
 
-To change the names of the HMMER and BLAST+ executables, change the arguments `--hmmsearch`, `--hmmpress`, `--makeblastdb` and `--blastp`. By default the executable correspond to the varialbe names (i.e.   `hmmsearch`, `hmmpress`, `makeblastdb` and `blastp`).
+1. Genomes in FASTA format only.
+
+2. Genomes in GFF format only, with the FASTA sequence appended at the end of the file (for example, output of running [PROKKA](https://github.com/tseemann/prokka)).
+
+3. Genomes in FASTA format and GFF format separately. In this case the basenames of the corresponding GFF and FASTA files must be the same. The descriptors in the first column of the GFF file must match the FASTA contig descriptors.
+
+The `-u` flag states that discarded hits should be reported.
+
+The `--itol` flag states that files should be created to load into ITOL.
+
+The [output directories](run#output) will be created in the current working directory. To change the this set the `-o` flag.
+
+
+## Built-in collections
+
+To view the list of available built in collections and the parameters used in their search call the command:
 
 ```bash
-sling run ID genomes/ toxins --hmmsearch hmmsearch3 --blastp blastp3.7 --makeblastdb makeblastdb3.7
+sling view_dbs
 ```
 
-If you with to run `hmmscan` instead of `hmmsearch`, simply set the `--hmmsearch` executable to `hmmscan`.
+## Pre-setting a built-in collection
+
+By default, the structural requirements used will be flexible. If using your own HMM profiles, and wanting to create a built-in collection with a set of structural requirements, call the command [create_db](#create_db) command. For instance, to create a collection from `hmm_file` called `example` with minimum hit length of 400aa and a maximum hit length of 1400aa call:
 
 ```bash
-sling run ID genomes/ toxins --hmmsearch hmmscan
+ sling create_db example hmm_file --min_hit_length 400 --max_hit_length 1400
 ```
 
+All structural requirements are detailed in [here](#requirements). Any requirement that isn't set will use the default.
 
-#### Overriding built-in requirements
+You can view the collection you've created using the command:
 
-If you would like to override the structural requirements for the built-in HMM collections, you can set these requirements by the flags detailed in [filter](filter#overriding-requirement-file).
+``` bash
+sling view_dbs
+```
+
+## Overriding built-in requirements
+
+If you would like to override the structural requirements for any built-in HMM collections, you can set these requirements by the flags detailed in [filter](filter#overriding-requirement-file).
 
 For example, to modify the maximum overlap to 30 bp and maximum distance to 500 bp:
 
 ```bash
-sling run ID1 genomes/ toxins --cpu 20 -Mo 30 -Md 500
+sling run id genomes/ toxins -Mo 30 -Md 500  -u --itol
 ```
 
-### Custom collections
+## Changing BLAST+ or HMMER executables
 
-To run a complete search using a custom HMM collection and default structural requirements:
+Make sure to change the `blast` or `HMMER` executables if their default is different on your server. The versions used are detailed in the `LOG` file for the SCAN and GROUP step.
+
 
 ```bash
-sling run ID2 genomes/ hmm_file --cpu 8
+sling run id genomes/ toxins --hmmsearch hmmsearch3 --blastp blastp3.7 --makeblastdb makeblastdb3.7  -u --itol
 ```
 
-`ID2` is the ID for this run. 
-
-`genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, sling will run the analysis only on the six-frame translated genomes.
-
-`hmm_file` is the path to a file containing the HMM profiles. In this example, the HMM profile of the _ACR_tran_ Pfam domain is provided in the file `hmm_file` in the `example` directory. The HMM file should be in standard HMMER3 format, as described in the [HMMER User Guide](http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
-
-`--cpu` is an optional flag to allocate the number of CPUs for this run. We recommend supplying a sufficient number of CPUs to improve performance.
-
-The [output directories](run#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag:
+If you with to run `hmmscan` instead of `hmmsearch`, simply set the `--hmmsearch` executable to `hmmscan` (this is much slower...).
 
 ```bash
-sling run ID2 genomes/ hmm_file req_file.txt  --cpu 8 -o /some/other/directory/
+sling run id genomes/ toxins --hmmsearch hmmscan  -u --itol
 ```
 
-### Reporting discarded hits
-
-To report discarded hits, ensure to add the `-u` flag:
-
-```bash
-sling run ID1 genomes/ toxins --cpu 8 -u
-```
-
-or
-
-```bash
-sling run ID2 genomes/ hmm_file  --cpu 8 -u
-```
-
-### ITOL files
-
-To generate files that can be loaded into ITOL, add the `-it` flag:
-
-```bash
-sling run ID1 genomes/ toxins --cpu 8 -it
-```
-
-or
-
-```bash
-sling run ID2 genomes/ hmm_file --cpu 8 -it
-```
-
-Below, more specific options are described per task. These options can also be called using the `run` task.
 
 # Step by Step
+
+Below, more specific options are described per task. These options can also be called using the `run` task.
 
 ## Prepare
 
 To run only the preparation step on the input genomes:
 
 ```bash
-sling prepare ID_prep genomes/ --cpu 8
+sling prepare ID_prep genomes
 ```
 
-`ID_prep` is the ID for this preparation step. 
+`ID_prep` is the ID for this preparation step.
 
-`genomes` is the input directory for the GFF and FASTA files. Note that if the FASTA files do not have  corresponding GFF files, sling will run the analysis only on the six-frame translated genomes.
+`genomes` is the input directory (as detailed above)
 
-`--cpu` is an optional flag to allocate the number of CPUs for this run. We recommend supplying a sufficient number of CPUs to improve performance.
 
 The [output directory](prepare#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag:
 
-```bash
-sling prepare ID_prep genomes/ --cpu 8 -o /some/other/directory/
-```
 
 ### Using different file extensions or file locations
 
 If the FASTA files or GFF files have a different extensions from the standard `.fasta` or `.gff`, you can modify the `-fs` (fasta_suffix) and `-gs` (gff_suffix) flags:
 
 ```bash
-sling prepare ID_prep genomes/ --cpu 8 -fs .fna -gs .gff3
+sling prepare ID genomes/ -fs .fna -gs .gff3
 ```
 
 If the GFF files are in a different directory from the FASTA files, this can be modified using the `-gd` (gff_directory) flag:
 
 ```bash
-sling prepare ID_prep genomes/ --cpu 8 -gd path/to/gff_files
+sling prepare ID_prep genomes/ -gd path/to/gff_files
 ```
 
 ### Parameters of the six-frame translation
@@ -160,70 +123,62 @@ The codon table used by [BioPython](http://biopython.org/DIST/docs/tutorial/Tuto
 In this example, the standard translation table will be used and only ORFs that are 50 aa long that start with "ATG" or "TTG" will be considered:
 
 ```bash
-sling prepare ID_prep genomes/ --cpu 8 -mol 50 -sc atg,ttg -ct Standard
+sling prepare ID_prep genomes -mol 50 -sc atg,ttg -ct Standard
 ```
-
 
 ## Scan
 
-To run only the scanning step:
+To run only the scanning step on a built-in collection:
 
 ```bash
-sling scan ID_prep ID_toxins toxins --cpu 8
+sling scan ID toxins
 ```
 
-or
+or on a custom collection of HMM files:
 
 ```bash
-sling scan ID_prep ID_custom hmm_file --cpu 8
+sling scan ID hmm_file
 ```
 
-`ID_prep` is the ID for the previous preparation step. This scanning step will use ID3's outputs for scanning.
+If using a different ID in this step from the preparation step, you can provide SLING with the ID of the preparation step:
 
-`ID_toxins` and `ID_custom` are the IDs for this scanning step. Note that the same preparation can be used for multiple scan runs. The unique IDs enable to run multiple scan simultaneously. 
+```bash
+sling scan ID2 toxins --prep_id ID
+```
+
 
 `toxins` is the name of a built-in HMM collection
 
 or
 
-`hmm_file` is the path to a file containing the HMM profiles. In this example, the HMM profile of the _ACR_tran_ Pfam domain is provided in the file `hmm_file` in the `example` directory. The HMM file should be in standard HMMER3 format, as described in the [HMMER User Guide](http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
+`hmm_file` is the path to a file containing the HMM profiles. The HMM file should be in standard HMMER3 format, as described in the [HMMER User Guide](http://eddylab.org/software/hmmer3/3.1b2/Userguide.pdf)
 
-`--cpu` is an optional flag to allocate the number of CPUs for this run. We recommend supplying a sufficient number of CPUs to improve performance.
 
 The [output directory](scan#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag.
 
-**Important:** sling will search for the outputs of the preparation step (`ID_prep_PREPARE`) in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly. 
+**Important:** sling will search for the outputs of the preparation step (`ID_PREPARE`) in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly.
 
-```bash
-sling prepare ID_prep ID_toxins toxins --cpu 8 -o /directory/same/as/prepare/
-```
 
-or
-
-```bash
-sling prepare ID_prep ID_custom hmm_file --cpu 8 -o /directory/same/as/prepare/
-``` 
 
 ## Filter
 
 To run only the filtering step:
 
 ```bash
-sling filter ID_prep ID_toxins ID_toxins_2 toxins
+sling filter ID toxins
 ```
 
-or for using default flexible parameters:
+or
 
 ```bash
-sling filter ID_prep ID_custom ID_custom_2 hmm_file
+sling filter ID hmm_file
 ```
 
+If the ID of the preparation and scan step are different:
 
-`ID_prep` is the ID for the previous preparation step. This filtering step will use ID_preps's outputs for filtering.
-
-`ID_toxins` or `ID_custom` is the ID used the previous scanning step. This filtering step will those outputs for filtering.
-
-`ID_toxins_2` or `ID_custom_2` is the ID for this filtering step (for clarity, we use different IDs in each step, however, you may use the same ID for two consecutive steps).
+```bash
+sling filter ID3 toxins --prep_id ID --scan_id ID2
+```
 
 `toxins` is the name of a built-in HMM collection
 
@@ -233,32 +188,22 @@ or
 
 The [output directory](filter#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag.
 
-**Important:** sling will search for the outputs of the preparation step and scanning step in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly. 
+**Important:** sling will search for the outputs of the preparation step and scanning step in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly.
 
-```bash
-sling filter ID_prep ID_toxins ID_toxins_2 toxins -o /directory/same/as/prepare_and_scan/
-```
-
-or
-
-```bash
-sling filter ID_prep ID_custom ID_custom_2 hmm_file -o /directory/same/as/prepare_and_scan/
-```
 
 ### Reporting discarded hits
 
 To report discarded hits, ensure to add the `-u` flag:
 
 ```bash
-sling filter ID_prep ID_toxins ID_toxins_2u toxins -u
+sling filter ID toxins -u
 ```
 
 or
 
 ```bash
-sling filter ID_prep ID_custom ID_custom_2u hmm_file -u
+sling filter ID hmm_file -u
 ```
-
 
 ### Overriding built-in requirements
 
@@ -267,35 +212,23 @@ If you would like to override the default structural requirements, you can set t
 For example, to modify the maximum overlap to 30 bp and maximum distance to 500 bp and order to upstream:
 
 ```bash
-sling filter ID_prep ID_toxins ID_toxins_2t toxins -Mo 30 -Md 500 -t upstream
-```
-
-or
-
-```bash
-sling filter ID_prep ID_custom ID_custom_2t hmm_file -Mo 30 -Md 500 -t upstream
+sling filter ID toxins -Mo 30 -Md 500 -t upstream
 ```
 
 
 ### Profile specific lengths
 
-In some cases, the HMM collection used in [scan](scan) may include many different HMM profiles from different gene. You may want to apply an HMM profile specific length requirement. For example, the toxin profiles used in our example are very versatile in their average length in [TADB](https://www.ncbi.nlm.nih.gov/pubmed/20929871). Therefore, we provide a [file containing the expected length of each toxin](https://github.com/ghoresh11/sling/blob/master/sling/data/domains.txt). You can provide a custom file using the `-df` flag for profile specific length requirements.
+In some cases, the HMM collection used in [scan](scan) may include many different HMM profiles for different genes. You may want to apply an HMM profile specific length requirement. For example, the toxin profiles used in our example are very versatile in their average length in [TADB](https://www.ncbi.nlm.nih.gov/pubmed/20929871). Therefore, we provide a [file containing the expected length of each toxin](https://github.com/ghoresh11/sling/blob/master/sling/data/domains.txt). You can provide a custom file using the `-df` flag for profile specific length requirements.
 
 To define the permitted difference between the profile specific length and a hit to be considered in sling, modify the `-Mda` flag.
 
-**Example:** In the example directory, the file `profile_length` sets the average expected length of hits with the _ACR_tran_ domain at 1200 aa. By setting the `-Mda` flag to 250, we only accept ORFs which are between 950 and 1450 aa long:
-
-
-```bash
-sling filter ID_prep ID_custom ID_custom_2 hmm_file -df profile_length -Mda 250
-```
 
 ### Ignoring HMM profiles from scan step
 
 If you have included many HMM profiles in the scanning step for thoroughness, and at this stage you do not wish to carry on with all the profiles for downstream analysis, you can provide sling with a plain text file of all the profiles to ignore separated by a new line with the `-di` flag.
 
 ```bash
-sling filter ID_prep ID_toxins ID_toxins_2 toxins -di /path/to/file/profiles_to_ignore.txt
+sling filter ID toxins -di /path/to/file/profiles_to_ignore.txt
 ```
 
 ## Group
@@ -303,18 +236,21 @@ sling filter ID_prep ID_toxins ID_toxins_2 toxins -di /path/to/file/profiles_to_
 To run only the grouping step:
 
 ```bash
-sling group ID_toxins_2 ID_toxins_3 toxins
+sling group ID toxins
 ```
 
 or
 
 ```bash
-sling group ID_custom_2 ID_custom_3 hmm_file
+sling group ID hmm_file
 ```
 
-`ID_toxins_2` or `ID_custom_2` is the ID for the previous filtering step. This grouping step will use the previous filtering step's outputs for grouping.
+If using a different ID from the filtering step, you can set the flag:
 
-`ID_toxins_3` or `ID_custom_3` is the ID for this grouping step (for clarity, we use different IDs in each step, however, you may use the same ID for two consecutive steps).
+```bash
+sling group ID toxins --filter_id ID3
+```
+
 
 `toxins` is the name of a built-in HMM collection
 
@@ -324,46 +260,25 @@ or
 
 The [output directory](group#output) will be created in the current directory. If you would like to save the outputs to a different directory, set the `-o` flag.
 
-**Important:** sling will search for the outputs of the filtering step in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly. 
+**Important:** sling will search for the outputs of the filtering step in the current working directory. If these are saved elsewhere, modify the `-o` flag accordingly.
 
-
-```bash
-sling group ID_toxins_2 ID_toxins_3 toxins -o /directory/same_as_filter/
-```
-
-or
-
-```bash
-sling group ID_custom_2 ID_custom_3 hmm_file -o /directory/same_as_filter/
-```
 
 ### Reporting discarded hits
 
 To report discarded hits, ensure to add the `-u` flag. **Note** that you must have called `-u` in the filtering step to report the discarded hits in the grouping step.
 
 ```bash
-sling group ID_toxins_2u ID_toxins_3u toxins -u
-```
-
-or
-
-```bash
-sling group ID_custom_2u ID_custom_3u hmm_file -u
+sling group ID toxins -u
 ```
 
 ### ITOL files
 
-To generate files that can be loaded into ITOL, add the `-it` flag:
+To generate files that can be loaded into ITOL, add the `--itol` flag:
 
 ```bash
-sling group ID_toxins_2 ID_toxins_3 toxins -it
+sling group ID toxins --itol
 ```
 
-or
-
-```bash
-sling group ID_custom_2 ID_custom_3 hmm_file -it
-```
 
 ### Overriding built-in requirements
 
@@ -372,16 +287,14 @@ The filtering step only uses the `order` requirement in the analysis. If you wou
 For example, in the case below a cognate antitoxin will only be considered to be `upstream` to the toxin, and not on `either` side which is the default setting. **Note** the `order` you use in the filtering step should be the same as that in the grouping step.
 
 ```bash
-sling group ID_toxins_2t ID_toxins_3t toxins -t upstream
+sling group ID toxins -t upstream
 ```
 ### BLAST output requirements
 
-To change the minimum requirements for two ORF to be considered homologous from the BLAST outputs, you can change the `-mbe, --min_blast_evalue` flag to set the minimum E-value reported by BLAST, and the `-mi, --min_identity` flag for the minimum identity between two ORFs.
+To change the minimum requirements for two ORF to be considered homologous from the BLAST outputs, you can change the `-mbe, --min_blast_evalue` flag to set the minimum E-value reported by BLAST, the `-mi, --min_identity` flag for the minimum identity between two ORFs and the `-lc, --length_coverage` flag for setting the coverage of the BLAST alignment.
 
-In this example, two ORFs with an alignment with an E-value of 0.001 or less and identity of 40% or more will have an edge between them in the sequence similarity network:
+In this example, two ORFs with an alignment with an E-value of 0.001 or less, identity of 80% that covers 0.8 of the query length or more will have an edge between them in the sequence similarity network:
 
 ```bash
-sling group ID_toxins_2 ID_toxins_3b toxins -mbe 0.001 -mi 40
+sling group ID_toxins_2 ID_toxins_3b toxins -mbe 0.001 -mi 80 -lc 0.8
 ```
-
-

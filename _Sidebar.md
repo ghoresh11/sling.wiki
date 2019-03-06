@@ -1,17 +1,17 @@
 
 ## [Home](Home)
 
-## [Tutorial](use_cases)
+## [Quick start](use_cases)
 
 ## Tasks
-[run](run) 
+[run](run)
 
 ### Step by step:
 1. [prepare](prepare)
 
 2. [scan](scan)
 
-3. [filter](filter) 
+3. [filter](filter)
 
 4. [group](group)
 

@@ -2,7 +2,7 @@
 
 File name: `<partner_cluster>P.txt` when `order` is `either`, otherwise, `<upstream_cluster>U.txt` and `<downstream_cluster>D.txt`
 
-Comment lines begin with `##` presenting summary information.
+Comment lines begin with `#` presenting summary information.
 
 | Column | Name               | Description                                                  | Notes                             |
 |--------|--------------------|--------------------------------------------------------------|-----------------------------------|

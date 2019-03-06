@@ -7,14 +7,12 @@
 ## Usage
 
 ```bash
-sling group <filter_id> <group_id> <hmm_db> [options]
+sling group <id> <hmm_db> [options]
 ```
 
-```<filter_id>```: ID given by the user for previous filtering step.
+```<id>```:  ID given by the user this run, and prior steps (filter). (See details below if using different ID for filter)
 
-```<group_id>```: ID given by the user for this grouping step (can be the same as ```<filter_id>```).
-
-```<hmm_db>``` : the name of the built in use-cases `[toxins, RND_pump]` OR a path to a custom HMM library. 
+```<hmm_db>``` : the name of the built in use-cases `[toxins, RND_pump]` OR a path to a custom HMM library.
 
 To view all available built in collections and their parameters call:
 
@@ -26,7 +24,7 @@ sling view_dbs
 
 ## Output
 
-A directory ```<group_id>_GROUP``` will be created in the working directory. The following outputs will be generated.
+A directory ```<id>_GROUP``` will be created in the working directory. The following outputs will be generated.
 1. `hits.csv`: count for each hit cluster in each of the genomes. Columns are hit clusters, rows are genomes.
 2. `partners.csv` or `upstream.csv` or `downstream.csv`: count for each partner cluster in each of the genomes. Columns are partner clusters, rows are genomes.
 3. `complete.csv`: count for each complete hit and partner combinations in each of the genomes. Columns are complete structures, rows are genomes.
@@ -42,25 +40,35 @@ Additionally, a log file, ```LOG```, with the parameters and files used for this
 
 ### ITOL outputs
 
-To generate files with hits that can be loaded directly into [ITOL](http://itol.embl.de/), you must call `group` with the `-it / --save_to_ITOL` flag. This will create the directory `<filter_id>_FILTER/ITOL` with files can be loaded into ITOL.
+To generate files with hits that can be loaded directly into [ITOL](http://itol.embl.de/), you must call `group` with the `-it / --itol` flag. This will create the directory `<filter_id>_FILTER/ITOL` with files can be loaded into ITOL.
 
 [[https://github.com/ghoresh11/sling/blob/master/figs/annotate.png]]
 
 ## Options
 
 * `-u, --unfit`: call to report discarded hits.
+
 * `-o, --out_dir PATH`:  path to output directory. Default: working directory.
+
 * ```-c, --cpu INT```: number of CPUs to use. Default: 2.
+
 * `-it, --save_to_ITOL`:  call to generate files that can be loaded into ITOL.
-* `-mbe, --min_blast_evalue FLOAT`:  Minimum BLAST evalue to use for an edge in the sequence similarity network. Default: 0.01. 
-* `-mi, --min_identity INT`:  Minimum BLAST identity to use for an edge in the sequence similarity network. Default: 30.
+
+* `-mbe, --min_blast_evalue FLOAT`:  Minimum BLAST evalue to use for an edge in the sequence similarity network. Default: 0.01.
+
+* `-mi, --min_identity INT`:  Minimum BLAST identity to use for an edge in the sequence similarity network. Default: 75.
+
+* `-lc,--length_coverage`:  Minimum alignment coverage when comparing two sequences. Default: 0.75.
+
 * `-s, --sep CHAR`: separator to use in the output file. Default: `,`
+
 * `--makeblastdb`:  makeblastdb executable for BLAST+. [Default: `makeblastdb`].
+
 * `--blastp`:  call to generate files that can be loaded into ITOL. [Default: `blastp`].
 
 
-### Overriding default requirements: 
+### Overriding default requirements:
 
 The following options can be used to override the default parameters:
-* `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]`. Default: either.
 
+* `-t, --order STR`: Order of partner genes relative to the hit.  Options: `[either, upstream, downstream, both]`. Default: either.

@@ -1,8 +1,8 @@
 # Hit clusters output
 
-File name: `<hit_cluster>H.txt` 
+File name: `<hit_cluster>H.txt`
 
-Comment lines begin with `##` presenting summary information.
+Comment lines begin with `#` presenting summary information.
 
 | Column | Name               | Description                                                  | Notes                             |
 |--------|--------------------|--------------------------------------------------------------|-----------------------------------|

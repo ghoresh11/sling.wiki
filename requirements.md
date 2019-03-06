@@ -3,7 +3,7 @@
 | Name                    | Flag                        | Description                                                                               | Flexible defaults |
 |-------------------------|-----------------------------|-------------------------------------------------------------------------------------------|-------------------|
 | order                   | -t, --order                 | Order of partner genes relative to the hit. Options: [either, upstream, downstream, both] | either            |
-| maximum overlap         | -Mo, --max_overlap          | Maximum overlap between a hit and its partner(s) in basepairs                             | 300               |
+| maximum overlap         | -Mo, --max_overlap          | Maximum overlap between a hit and its partner(s) in basepairs                             | 50               |
 | maximum distance        | -Md, --max_distance         | Maximum distance between a hit and its partner(s) in basepairs                            |    10000000               |
 | minimum hit length      | -mhl, --min_hit_length      | Minimum length of a hit ORF in amino acids                                                |             1      |
 | maximum hit length      | -Mhl, --max_hit_length      | Maximum length of a hit ORF in amino acids                                                |        10000000           |
