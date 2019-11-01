@@ -10,7 +10,7 @@ Horesh G, Harms A, Fino C, Parts L, Gerdes K, Heinz E, et al. SLING: a tool to s
 
 ## Installation
 `sling` has the following dependencies which need to be installed:
-* [python](https://www.python.org/downloads/) version >= 2.7.13
+* [python](https://www.python.org/downloads/) version 2.7
 * [HMMER](http://hmmer.org/download.html) version >= 3.1b2
 * [BLAST+](https://blast.ncbi.nlm.nih.gov/Blast.cgi?CMD=Web&PAGE_TYPE=BlastDocs&DOC_TYPE=Download) version >= 2.6.0
 
