@@ -16,7 +16,7 @@ Horesh G, Harms A, Fino C, Parts L, Gerdes K, Heinz E, et al. SLING: a tool to s
 
 ### Installation using pip:
 
-```pip install operon-sling==2.0.0```
+```pip2.7 install git+https://github.com/ghoresh11/sling.git```
 
 ### Installation by cloning git repository:
 
